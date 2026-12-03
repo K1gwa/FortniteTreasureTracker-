@@ -20,21 +20,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Prepare web assets
-        run: mkdir -p www && cp index.html www/
-
-      - name: Add Android platform
-        run: npx cap add android
-
-      - name: Sync web assets
-        run: npx cap sync android
-
-      - name: Build debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug
+      - name: Build APK
+        shell: bash
+        run: |
+          echo "::notice title=Repo files::$(ls -A | tr '\n' ' ')"
+          step() {
+            name="$1"; shift
+            if ! "$@" > /tmp/out.txt 2>&1; then
+              echo "::error title=FAILED at $name::$(tail -c 700 /tmp/out.txt | tr '\n' '|')"
+              cat /tmp/out.txt
+              exit 1
+            fi
+          }
+          step "npm install" npm install
+          mkdir -p www && cp index.html www/ || { echo "::error title=FAILED::index.html missing from repo root"; exit 1; }
+          step "cap add android" npx cap add android
+          step "cap sync" npx cap sync android
+          cd android
+          chmod +x gradlew
+          step "gradle build" ./gradlew assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
