@@ -1,6 +1,5 @@
 # Checklist App
 
-Tap any of the 26 tiles to put a check on it. Progress is saved on the device.
 
 ## Get the APK
 1. Push this repo to GitHub (branch `main`).
