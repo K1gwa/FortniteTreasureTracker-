@@ -1,0 +1,9 @@
+{
+  "name": "Checklist",
+  "short_name": "Checklist",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#4a2606",
+  "theme_color": "#7a4310",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
