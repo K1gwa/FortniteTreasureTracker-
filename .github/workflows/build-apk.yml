@@ -33,7 +33,7 @@ jobs:
             fi
           }
           step "npm install" npm install
-          mkdir -p www && cp index.html www/ || { echo "::error title=FAILED::index.html missing from repo root"; exit 1; }
+          mkdir -p www && cp index.html www/ || { echo ":: error title=FAILED::index.html missing from repo root"; exit 1; }
           step "cap add android" npx cap add android
           step "cap sync" npx cap sync android
           cd android
